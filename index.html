@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare two or more shop packs and see which is cheapest per kilo, litre or piece.">
+  <title>Which pack</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Which pack</h1>
+    <p>Copy what the shelf says. See which pack is cheapest per kilo, litre or piece.</p>
+  </header>
+  <noscript><p class="refused">This page needs JavaScript.</p></noscript>
+  <main>
+    <form id="packs" autocomplete="off">
+      <div id="rows"></div>
+      <div class="below">
+        <button type="button" id="add">Add another pack</button>
+        <label class="currency">Currency (optional) <input id="currency" maxlength="8"></label>
+      </div>
+    </form>
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title" class="unseen">Answer</h2>
+      <p id="verdict" role="status"></p>
+      <ol id="ranking" aria-label="All packs, cheapest first"></ol>
+      <ul id="problems" aria-live="polite" aria-label="Rows to finish"></ul>
+      <ul id="notes" aria-live="polite" aria-label="How your numbers were read"></ul>
+    </section>
+  </main>
+
+  <template id="pack-template">
+    <fieldset class="pack">
+      <legend></legend>
+      <label class="name">Name (optional) <input name="title" maxlength="40"></label>
+      <label class="price">Price of one pack <input name="price" inputmode="decimal" maxlength="24"></label>
+      <div class="size">
+        <label>Number in pack <input name="count" inputmode="numeric" maxlength="6" placeholder="1"></label>
+        <span class="times" aria-hidden="true">×</span>
+        <label>Amount each <input name="amount" inputmode="decimal" maxlength="24"></label>
+        <label>Unit
+          <select name="unit">
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="l">l</option>
+            <option value="pieces">pieces</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="offer">
+        <legend>Offer, such as 3 for 2 (optional)</legend>
+        <label>Take <input name="get" inputmode="numeric" maxlength="4"></label>
+        <label>Pay for <input name="pay" inputmode="decimal" maxlength="6"></label>
+      </fieldset>
+      <button type="button" class="remove">Remove</button>
+    </fieldset>
+  </template>
+</body>
+</html>
